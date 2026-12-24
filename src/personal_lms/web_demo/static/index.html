@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal LMS — CCNA Study Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1117'/%3E%3Ctext x='6' y='22' fill='%233fb950' font-family='monospace' font-size='16' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css?v=0.3.0-hci">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =================================================================== -->
+  <!-- SURFACE 1 HEADER: LEARNER-FIRST HCI (ZERO FRAMEWORK JARGON)         -->
+  <!-- =================================================================== -->
+  <header id="learner-header" class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-line">
+          <span class="prompt-glyph" aria-hidden="true">&gt;_</span>
+          <span class="brand-title">PERSONAL_LMS</span>
+          <span class="badge badge-version">CCNA 200-301 · Study Workspace</span>
+        </div>
+        <p class="brand-sub">
+          Focused networking lessons, step-by-step practice questions, and hands-on Cisco switch labs.
+        </p>
+      </div>
+
+      <div class="header-actions" aria-label="Workspace actions">
+        <button type="button" id="learner-reset-btn" class="btn btn-secondary">Start Over</button>
+        <button type="button" id="open-admin-btn" class="btn btn-orchestrator" title="Open the AI Orchestrator &amp; System Admin Console">
+          Orchestrator Console
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Study sections">
+      <button type="button" role="tab" id="ltab-study" aria-selected="true" aria-controls="lpanel-study" class="tab-btn active" data-ltab="study">
+        1 · Study
+      </button>
+      <button type="button" role="tab" id="ltab-practice" aria-selected="false" aria-controls="lpanel-practice" class="tab-btn" data-ltab="practice">
+        2 · Practice
+      </button>
+      <button type="button" role="tab" id="ltab-lab" aria-selected="false" aria-controls="lpanel-lab" class="tab-btn" data-ltab="lab">
+        3 · Switch Lab
+      </button>
+      <button type="button" role="tab" id="ltab-notes" aria-selected="false" aria-controls="lpanel-notes" class="tab-btn" data-ltab="notes">
+        4 · Study Notes
+      </button>
+    </nav>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- SURFACE 2 HEADER: AI ORCHESTRATOR / ADMIN CONSOLE                   -->
+  <!-- =================================================================== -->
+  <header id="admin-header" class="topbar topbar-admin" role="banner" hidden>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-line">
+          <span class="prompt-glyph" aria-hidden="true">&gt;_</span>
+          <span class="brand-title">AI_ORCHESTRATOR</span>
+          <span class="badge badge-admin">ADMIN CONSOLE · INTERNAL TELEMETRY</span>
+          <span class="badge badge-version" id="version-badge">v0.2.0-cloudrun</span>
+        </div>
+        <p class="brand-sub">
+          Hidden from the learner view. Inspect silent learner profile growth, cognitive-load pacing,
+          tutor modality choices, claim grounding G(c), and fail-closed model routing.
+        </p>
+      </div>
+
+      <div class="session-controls" aria-label="Orchestrator session controls">
+        <div class="control-group">
+          <label for="profile-select" class="control-label">Simulate Learner State</label>
+          <select id="profile-select" class="select-input" aria-label="Simulate learner state"></select>
+        </div>
+        <div class="control-actions">
+          <span class="session-pill" id="session-pill" title="Isolated in-memory visitor session">SID: ----</span>
+          <button type="button" id="admin-reset-btn" class="btn btn-danger">Reset</button>
+          <button type="button" id="close-admin-btn" class="btn btn-primary">&larr; Learner View</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Orchestrator sections">
+      <button type="button" role="tab" id="atab-profile" aria-selected="true" aria-controls="apanel-profile" class="tab-btn active" data-atab="profile">
+        01 · Learner Profile &amp; Tutor Decisions
+      </button>
+      <button type="button" role="tab" id="atab-grounding" aria-selected="false" aria-controls="apanel-grounding" class="tab-btn" data-atab="grounding">
+        02 · Grounding, Readiness &amp; Lab Hash
+      </button>
+      <button type="button" role="tab" id="atab-router" aria-selected="false" aria-controls="apanel-router" class="tab-btn" data-atab="router">
+        03 · Roles &amp; Model Router
+      </button>
+      <button type="button" role="tab" id="atab-arch" aria-selected="false" aria-controls="apanel-arch" class="tab-btn" data-atab="arch">
+        04 · Architecture, Provenance &amp; Logs
+      </button>
+    </nav>
+  </header>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="loading-state" class="loading-card">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Preparing your study workspace...</span>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- LEARNER SURFACE PANELS                                            -->
+    <!-- ================================================================= -->
+    <div id="learner-surface" hidden>
+      <!-- 1. STUDY -->
+      <section id="lpanel-study" role="tabpanel" aria-labelledby="ltab-study" class="tab-panel">
+        <div class="learner-hero-strip" id="learner-progress-strip"></div>
+
+        <div class="grid-2-uneven">
+          <aside class="stack">
+            <div class="card">
+              <div class="card-head">
+                <h2>Study Topics</h2>
+              </div>
+              <div id="learner-topic-list" class="track-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Quick Commands to Remember</h3>
+              </div>
+              <pre class="mono-pre">show interfaces trunk
+show interface gi0/1 switchport
+show vlan brief
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan add 20</pre>
+            </div>
+          </aside>
+
+          <div class="stack">
+            <div id="lesson-ccna" class="card">
+              <div class="card-head">
+                <div>
+                  <h2>CCNA 2.2 — 802.1Q Trunking &amp; Native VLANs</h2>
+                  <p class="muted small">Core concepts before you jump into practice or the switch console.</p>
+                </div>
+                <span class="tag tag-ok">CCNA 200-301</span>
+              </div>
+
+              <div class="lesson-sections">
+                <div class="lesson-point">
+                  <h3>1. Access vs. Trunk Ports</h3>
+                  <p class="body-text">
+                    A standard data access port carries traffic for one VLAN and sends frames untagged.
+                    An <strong>802.1Q trunk</strong> carries multiple VLANs across a single switch-to-switch link
+                    by inserting a 4-byte tag containing a 12-bit VLAN ID so the receiving switch knows where each frame belongs.
+                  </p>
+                </div>
+                <div class="lesson-point">
+                  <h3>2. Native VLAN Agreement</h3>
+                  <p class="body-text">
+                    By default, frames for the <strong>native VLAN</strong> cross the trunk untagged while all other VLANs are tagged.
+                    Both ends of the trunk must agree on the same native VLAN (for example, VLAN 99); otherwise untagged frames
+                    can leak into the wrong VLAN and switches log a native VLAN mismatch.
+                  </p>
+                </div>
+                <div class="lesson-point">
+                  <h3>3. Allowed VLAN Filtering &amp; Both-Ends Verification</h3>
+                  <p class="body-text">
+                    A trunk only forwards VLANs listed in its allowed VLAN set — if VLAN 20 is omitted on either switch,
+                    VLAN 20 traffic is silently dropped across the link even if the trunk reports <code>trunking</code>.
+                    Always run <code>show interfaces trunk</code> and <code>show interface gi0/1 switchport</code> on <strong>both</strong> switches.
+                  </p>
+                </div>
+              </div>
+
+              <div class="action-row mt-md">
+                <button type="button" class="btn btn-primary" id="cta-start-practice">Start Practice Questions &rarr;</button>
+                <button type="button" class="btn btn-secondary" id="cta-open-lab">Open Hands-On Switch Lab &rarr;</button>
+              </div>
+            </div>
+
+            <div id="lesson-routes" class="card" hidden>
+              <div class="card-head">
+                <div>
+                  <h2>Connected &amp; Local Cisco Routes</h2>
+                  <p class="muted small">Quick concept lesson + 3 review checks.</p>
+                </div>
+                <span class="tag tag-ok">Routing Basics</span>
+              </div>
+              <div id="bw-lesson-box" class="lesson-box"></div>
+              <div id="bw-questions-container" class="items-container"></div>
+            </div>
+
+            <div id="lesson-github" class="card" hidden>
+              <div class="card-head">
+                <div>
+                  <h2>GitHub Workflow Skills</h2>
+                  <p class="muted small">Practical Git and branch hygiene for lab documentation.</p>
+                </div>
+                <span class="tag tag-info">Study Track</span>
+              </div>
+              <pre id="github-track-content" class="doc-viewer"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRACTICE (FOCUSED ONE-QUESTION-AT-A-TIME HCI) -->
+      <section id="lpanel-practice" role="tabpanel" aria-labelledby="ltab-practice" class="tab-panel" hidden>
+        <div class="practice-shell">
+          <div class="card practice-top-bar">
+            <div class="practice-top-row">
+              <div>
+                <h2>Practice — 802.1Q Trunking &amp; Native VLAN</h2>
+                <p id="practice-counter" class="muted small">Question 1 of 12</p>
+              </div>
+              <div class="phase-pills" role="group" aria-label="Question set">
+                <button type="button" class="pill-btn active" data-phase="baseline">Core Practice (12)</button>
+                <button type="button" class="pill-btn" data-phase="followup">Extra Review (6)</button>
+                <button type="button" class="pill-btn" data-phase="exit_probe">Challenge (1)</button>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="practice-progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Gentle, Zero-Judgment Breather Banner (shown only when learner pauses or asks for a change of pace) -->
+          <div id="gentle-pace-card" class="card pace-card" hidden>
+            <div class="card-head">
+              <h3>Take a breather whenever you like</h3>
+            </div>
+            <p class="body-text" id="gentle-pace-text">
+              No rush and no pressure. You can pause here, switch over to the hands-on switch console to try commands directly, or skim the lesson summary.
+            </p>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="pace-resume-btn">Keep Practicing</button>
+              <button type="button" class="btn btn-secondary" id="pace-to-lab-btn">Try the Switch Lab Instead</button>
+              <button type="button" class="btn btn-secondary" id="pace-to-study-btn">Skim Lesson Summary</button>
+            </div>
+          </div>
+
+          <!-- Single Focused Question Card -->
+          <div id="focused-question-container"></div>
+
+          <div class="practice-nav-row">
+            <div class="action-row">
+              <button type="button" id="q-prev-btn" class="btn btn-secondary">&larr; Previous</button>
+              <button type="button" id="q-next-btn" class="btn btn-secondary">Next &rarr;</button>
+            </div>
+            <button type="button" id="take-breather-btn" class="btn btn-ghost">Take a quick breather</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HANDS-ON SWITCH LAB (CLEAN CCNA EXPERIENCE) -->
+      <section id="lpanel-lab" role="tabpanel" aria-labelledby="ltab-lab" class="tab-panel" hidden>
+        <div class="grid-2-uneven">
+          <div class="stack">
+            <div class="card">
+              <div class="card-head">
+                <h2>Troubleshooting Lab — Interswitch Trunk</h2>
+                <span class="tag tag-info" id="learner-lab-badge">Fault Active</span>
+              </div>
+              <p id="lab-brief-text" class="body-text"></p>
+              <p id="lab-topology-text" class="muted small"></p>
+
+              <div class="topology-grid" id="lab-devices-grid" aria-label="Switch interface summary"></div>
+
+              <div class="checklist-row" id="lab-policy-checks"></div>
+
+              <div class="action-row">
+                <button type="button" id="lab-reset-btn" class="btn btn-secondary">Reset Switches</button>
+                <a href="/api/export/lab-closeout.md" class="btn btn-primary" download>Download Lab Notes (.md)</a>
+              </div>
+            </div>
+
+            <details class="card hint-details">
+              <summary class="hint-summary">Need a hint? Show Guided Command Steps</summary>
+              <p class="muted small">
+                Click any step below to send it to the switch console, or type your own Cisco IOS commands directly.
+              </p>
+              <div class="chip-grid" id="lab-quick-cmds"></div>
+            </details>
+          </div>
+
+          <div class="card terminal-card">
+            <div class="card-head">
+              <h2>Switch Console (Simulated)</h2>
+              <span class="tag tag-mono">LAB-SW1 &harr; LAB-SW2</span>
+            </div>
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Switch CLI output"></div>
+            <form id="terminal-form" class="terminal-form">
+              <label for="terminal-input" class="sr-only">Enter switch CLI command</label>
+              <span id="terminal-prompt" class="terminal-prompt">LAB-SW2&gt;</span>
+              <input
+                id="terminal-input"
+                type="text"
+                class="terminal-input"
+                placeholder="Type 'enable', 'show interfaces trunk', or 'help'..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="submit" class="btn btn-primary">Run</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. STUDY NOTES & EXPORTS -->
+      <section id="lpanel-notes" role="tabpanel" aria-labelledby="ltab-notes" class="tab-panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Study Checklists &amp; Flashcard Exports</h2>
+              <p class="muted small">
+                Download Quizlet-ready flashcards from your completed practice items, save your lab notes, or use a structured study checklist.
+              </p>
+            </div>
+            <div class="action-row">
+              <a href="/api/export/quizlet.csv" class="btn btn-primary" download>Export Quizlet Flashcards (.csv)</a>
+              <a href="/api/export/lab-closeout.md" class="btn btn-secondary" download>Download Lab Notes (.md)</a>
+            </div>
+          </div>
+
+          <div class="grid-2-uneven">
+            <div class="stack">
+              <div id="template-list" class="template-list" role="listbox" aria-label="Study checklists and templates"></div>
+            </div>
+            <div>
+              <div class="viewer-bar">
+                <strong id="template-active-name">Select a study template</strong>
+                <span class="tag tag-mono">Read-Only Template</span>
+              </div>
+              <pre id="template-viewer" class="doc-viewer"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- AI ORCHESTRATOR / ADMIN CONSOLE PANELS                            -->
+    <!-- ================================================================= -->
+    <div id="admin-surface" hidden>
+      <!-- ADMIN 01: LEARNER PROFILE GROWTH & TUTOR MODALITY ENGINE -->
+      <section id="apanel-profile" role="tabpanel" aria-labelledby="atab-profile" class="tab-panel">
+        <div class="summary-strip" id="admin-progress-strip"></div>
+
+        <div class="grid-2-equal">
+          <div class="card">
+            <div class="card-head">
+              <h2>Silent Learner Profile (Hidden from Learner)</h2>
+              <span class="tag tag-info" id="orch-affinity-badge">observing</span>
+            </div>
+            <p class="muted small">
+              Updates automatically as the learner answers questions or runs switch commands on the Learner View.
+              Kept off learner screens to preserve psychological safety and prevent self-consciousness.
+            </p>
+            <div id="orch-profile-summary" class="mono-block"></div>
+            <div id="orch-facet-grid" class="facet-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Cognitive Function &amp; Zero-Judgment Pacing</h2>
+              <span class="tag tag-ok" id="orch-cog-badge">steady</span>
+            </div>
+            <p id="orch-cog-label" class="body-text"></p>
+            <p id="orch-neuro-policy" class="muted small"></p>
+            <div id="orch-cog-signals" class="checklist-row"></div>
+            <div class="callout callout-info">
+              <strong>RAG Knowledge Access:</strong>
+              <span id="orch-rag-access"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Tutor / Personal Coach Modality Decision Engine</h2>
+              <p class="muted small" id="orch-decision-rationale"></p>
+            </div>
+            <span class="tag tag-ok" id="orch-owner-badge">Owner: grounded_tutor</span>
+          </div>
+          <div id="orch-modality-grid" class="modality-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Learner Profile Growth Timeline</h2>
+            <span class="tag tag-mono">Live Session Snapshots</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>UTC</th>
+                <th>Trigger</th>
+                <th>Baseline</th>
+                <th>Lab</th>
+                <th>Cognitive State</th>
+                <th>Selected Modality</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody id="orch-timeline-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN 02: GROUNDING G(c), SOURCE READINESS & LAB HASH -->
+      <section id="apanel-grounding" role="tabpanel" aria-labelledby="atab-grounding" class="tab-panel" hidden>
+        <div class="grid-2-equal">
+          <div class="card">
+            <div class="card-head">
+              <h2>Source Readiness Quarantine Gate</h2>
+              <span class="tag tag-ok">Librarian Enforcement</span>
+            </div>
+            <div id="readiness-summary" class="mono-block"></div>
+            <ul id="readiness-list" class="compact-list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Canonical Switch Lab SHA-256 Verifier</h2>
+              <span class="tag tag-mono">trunk-cli-v1</span>
+            </div>
+            <p class="muted small">
+              Deterministic verification of canonical switch topology state and forbidden-shell boundary.
+            </p>
+            <div class="hash-box">
+              <div>
+                <span class="label-inline">Current State SHA-256:</span>
+                <code id="lab-current-hash" class="hash-code"></code>
+              </div>
+              <div>
+                <span class="label-inline">Target Repaired SHA-256:</span>
+                <code id="lab-target-hash" class="hash-code"></code>
+              </div>
+              <div id="lab-hash-status" class="hash-status"></div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="admin-test-pipe-btn" class="btn btn-danger">Test Shell-Escape Guard (<code>| cat /etc/passwd</code>)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Claim Grounding G(c) — Exact Basis-Point Scores</h2>
+            <span class="tag tag-mono">ClaimEvidencePolicy.recompute_score()</span>
+          </div>
+          <p class="muted small">
+            Recomputed live using exact integer basis-point arithmetic (product of 5 factors, zero floats). Material contradictions fail closed.
+          </p>
+          <div id="claims-list" class="claims-list"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN 03: SPECIALIST ROLES & DETERMINISTIC MODEL ROUTER -->
+      <section id="apanel-router" role="tabpanel" aria-labelledby="atab-router" class="tab-panel" hidden>
+        <div class="callout callout-info">
+          <strong>ADR-0008 Governance Boundary (Trellis Separated):</strong>
+          <span id="adr-boundary-text"></span>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Personal LMS Specialist Roles</h2>
+            <span class="tag tag-mono">Deterministic Core Owns Authority</span>
+          </div>
+          <div id="roles-grid" class="roles-grid"></div>
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="card">
+            <div class="card-head">
+              <h2>Live DeterministicRouter Policy Playground</h2>
+              <span class="tag tag-ok">Real policies/router.py · Zero API Spend</span>
+            </div>
+            <p class="muted small">
+              Executes <code>DeterministicRouter.route()</code> over synthetic local/hosted capability profiles.
+              Privacy and budget ceilings fail closed before any model call.
+            </p>
+
+            <div class="preset-row" role="group" aria-label="Routing scenario presets">
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="tier0">Tier 0 Deterministic</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="tier1">Tier 1 Local Preferred</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="privacy-deny">Restricted Local-Only Denied</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="budget-deny">$0 Budget Hosted Blocked</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="approval">Hosted Requires Approval</button>
+            </div>
+
+            <form id="router-form" class="router-form">
+              <div class="form-row">
+                <label for="rt-privacy">Privacy Classification</label>
+                <select id="rt-privacy" class="select-input">
+                  <option value="public">public</option>
+                  <option value="internal" selected>internal</option>
+                  <option value="sensitive">sensitive</option>
+                  <option value="restricted_local_only">restricted_local_only</option>
+                </select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label for="rt-daily">Daily Budget Limit (USD)</label>
+                  <input id="rt-daily" type="text" class="text-input" value="0.00">
+                </div>
+                <div class="form-row">
+                  <label for="rt-auto">Auto Single-Call Limit (USD)</label>
+                  <input id="rt-auto" type="text" class="text-input" value="0.00">
+                </div>
+              </div>
+              <div class="checkbox-grid">
+                <label class="check-label"><input type="checkbox" id="rt-det"> Deterministic Tier 0 capable</label>
+                <label class="check-label"><input type="checkbox" id="rt-reason"> Requires reasoning</label>
+                <label class="check-label"><input type="checkbox" id="rt-vision"> Requires vision</label>
+                <label class="check-label"><input type="checkbox" id="rt-local-avail" checked> Local provider available</label>
+                <label class="check-label"><input type="checkbox" id="rt-hosted-avail" checked> Hosted provider available</label>
+                <label class="check-label"><input type="checkbox" id="rt-local-only"> Force local-only policy</label>
+              </div>
+              <button type="submit" class="btn btn-primary">Evaluate Routing Decision</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>RoutingDecision Audit Output</h2>
+              <span class="tag tag-mono">Vendor-Neutral Contract</span>
+            </div>
+            <div id="router-result" class="router-result">
+              <p class="muted">Select a preset or click <strong>Evaluate Routing Decision</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN 04: ARCHITECTURE, PROVENANCE & EVENT LOG -->
+      <section id="apanel-arch" role="tabpanel" aria-labelledby="atab-arch" class="tab-panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>System Architecture &amp; Stateless Cloud Run Boundary</h2>
+            <span class="tag tag-mono">Learner HCI + AI Orchestrator Admin</span>
+          </div>
+          <div class="svg-wrap" role="img" aria-label="Personal LMS stateless Cloud Run architecture diagram">
+            <svg viewBox="0 0 920 270" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="904" height="254" rx="10" fill="#0d1520" stroke="#243447" stroke-width="1.5"/>
+              <rect x="28" y="34" width="180" height="202" rx="8" fill="#132030" stroke="#58a6ff" stroke-width="1.5"/>
+              <text x="118" y="60" fill="#e6edf3" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">TWO-SURFACE UI</text>
+              <text x="118" y="88" fill="#7ee787" font-family="monospace" font-size="11" text-anchor="middle">1. Learner HCI</text>
+              <text x="118" y="106" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">Zero spec jargon</text>
+              <text x="118" y="122" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">No visible profiling</text>
+              <line x1="48" y1="138" x2="188" y2="138" stroke="#243447" stroke-width="1"/>
+              <text x="118" y="160" fill="#d29922" font-family="monospace" font-size="11" text-anchor="middle">2. AI Orchestrator</text>
+              <text x="118" y="178" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">Profile + Modality</text>
+              <text x="118" y="194" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">G(c) + Router Audit</text>
+              <text x="118" y="220" fill="#58a6ff" font-family="monospace" font-size="10" text-anchor="middle">HttpOnly Cookie</text>
+
+              <line x1="208" y1="135" x2="245" y2="135" stroke="#58a6ff" stroke-width="2"/>
+              <polygon points="245,130 255,135 245,140" fill="#58a6ff"/>
+
+              <rect x="255" y="30" width="380" height="210" rx="8" fill="#121c28" stroke="#3fb950" stroke-width="1.5"/>
+              <text x="445" y="54" fill="#3fb950" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">CLOUD RUN STATELESS CONTAINER (NON-ROOT)</text>
+              <rect x="275" y="68" width="160" height="68" rx="6" fill="#182636" stroke="#2f435a"/>
+              <text x="355" y="90" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">FastAPI + LRU/TTL</text>
+              <text x="355" y="106" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">Isolated Visitor State</text>
+              <text x="355" y="122" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">/healthz · 32KB Cap</text>
+
+              <rect x="455" y="68" width="160" height="68" rx="6" fill="#182636" stroke="#2f435a"/>
+              <text x="535" y="90" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Orchestrator Core</text>
+              <text x="535" y="106" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">Profile + Cognitive Pacing</text>
+              <text x="535" y="122" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">DeterministicRouter</text>
+
+              <rect x="275" y="152" width="160" height="70" rx="6" fill="#182636" stroke="#2f435a"/>
+              <text x="355" y="174" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Clean-Room CLI</text>
+              <text x="355" y="190" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">LAB-SW1 / LAB-SW2</text>
+              <text x="355" y="206" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">SHA-256 Verifier</text>
+
+              <rect x="455" y="152" width="160" height="70" rx="6" fill="#182636" stroke="#2f435a"/>
+              <text x="535" y="174" fill="#e6edf3" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Approved Packs</text>
+              <text x="535" y="190" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">CCNA 2.2 + G(c)</text>
+              <text x="535" y="206" fill="#9fb1c4" font-family="sans-serif" font-size="10" text-anchor="middle">11 Study Templates</text>
+
+              <line x1="635" y1="135" x2="677" y2="135" stroke="#f85149" stroke-width="2" stroke-dasharray="5,4"/>
+              <rect x="682" y="42" width="210" height="186" rx="8" fill="#1b1418" stroke="#f85149" stroke-width="1.5"/>
+              <text x="787" y="70" fill="#f85149" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">BLOCKED IN PUBLIC DEMO</text>
+              <text x="787" y="100" fill="#e6edf3" font-family="sans-serif" font-size="11" text-anchor="middle">× Live Hosted LLM APIs</text>
+              <text x="787" y="122" fill="#e6edf3" font-family="sans-serif" font-size="11" text-anchor="middle">× Shared Disk SQLite State</text>
+              <text x="787" y="144" fill="#e6edf3" font-family="sans-serif" font-size="11" text-anchor="middle">× Private Obsidian Vault</text>
+              <text x="787" y="166" fill="#e6edf3" font-family="sans-serif" font-size="11" text-anchor="middle">× Trellis Caretaker/Tender</text>
+              <text x="787" y="188" fill="#e6edf3" font-family="sans-serif" font-size="11" text-anchor="middle">× Real Learner Records</text>
+              <text x="787" y="212" fill="#9fb1c4" font-family="monospace" font-size="10" text-anchor="middle">$0 External API Cost</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="stack">
+            <div class="card">
+              <div class="card-head">
+                <h2>Execution Mode &amp; Provenance Matrix</h2>
+                <span class="tag tag-ok">Transparent Boundaries</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Capability</th><th>Mode</th><th>Implementation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Claim Grounding G(c)</td><td><span class="tag tag-ok">DETERMINISTIC</span></td><td><code>ClaimEvidencePolicy.recompute_score()</code></td></tr>
+                  <tr><td>Model Routing Policy</td><td><span class="tag tag-ok">DETERMINISTIC</span></td><td><code>DeterministicRouter.route()</code> (0 API calls)</td></tr>
+                  <tr><td>Profile &amp; Modality Engine</td><td><span class="tag tag-ok">DETERMINISTIC</span></td><td><code>compute_orchestrator_state()</code></td></tr>
+                  <tr><td>Trunk CLI Lab</td><td><span class="tag tag-info">SIMULATED</span></td><td><code>trunk-cli-v1</code> state machine + SHA-256</td></tr>
+                  <tr><td>CML Fault / Base Labs</td><td><span class="tag tag-warn">PLANNED HOOK</span></td><td>Integrates with P01 <code>cml-mcp-demo</code></td></tr>
+                  <tr><td>Hosted LLM / Ollama</td><td><span class="tag tag-danger">DISABLED</span></td><td>Zero external API keys or model spend</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Command Center Harvest Provenance</h3>
+                <span class="tag tag-mono">6ad159d</span>
+              </div>
+              <pre id="harvest-manifest-view" class="mono-pre"></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Isolated Session Event Log</h2>
+              <span class="tag tag-mono">Ephemeral · Per Visitor</span>
+            </div>
+            <div id="event-log-list" class="event-log"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <span>Personal LMS · Interactive CCNA Study Demo (offline sandbox — no personal data saved)</span>
+      <span id="footer-meta">See README.md &amp; docs/TECHNICAL_SPEC.md for full system design</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js?v=0.3.0-hci" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Exclude git history, virtualenvs, caches, tests, docs, local DBs, and secrets from Cloud Run image
+.git
+.gitignore
+.venv
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.local
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.sqlite3
+**/*.db
+.env
+.env.*
+tests
+docs
+alan_*
+.claude
+var
+tmp
+*.log
+*.bak

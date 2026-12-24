@@ -1,0 +1,78 @@
+{
+  "harvest_version": "1.0",
+  "harvested_utc": "2026-12-23T23:31:00Z",
+  "source_repository": "FinnJack23/personal-lms-command-center",
+  "source_commit_sha": "6ad159d6b0d95dac4b6986272615a545d81e03b2",
+  "excluded_files": [
+    "LMS_CONTEXT.md (contains personal academic schedule; excluded per privacy boundary)",
+    "CODEX_TASKS.md (repo-local scaffold prompt)"
+  ],
+  "entries": [
+    {
+      "source_path": "packet-tracer/lab-closeout-template.md",
+      "dest_path": "packs/study_workflows/lab-closeout-template.md",
+      "sha256": "5dea0160c7ea47830350608baf1080388bb80ddbb1a47b34fb3db9feef54ef7e",
+      "sanitized": false
+    },
+    {
+      "source_path": "packet-tracer/examples/sample-lab-closeout.md",
+      "dest_path": "packs/study_workflows/sample-lab-closeout.md",
+      "sha256": "8542cc35c2bf5d25ed6b5e9955ebbf9b7798927171a89ea0377b5532c59518df",
+      "sanitized": false
+    },
+    {
+      "source_path": "packet-tracer/ccna-objective-map.md",
+      "dest_path": "packs/study_workflows/ccna-objective-map.md",
+      "sha256": "93bb4b690877e2f67c98240bc7f0651600977e88ee93d75694ef33d07f2376c2",
+      "sanitized": false
+    },
+    {
+      "source_path": "packet-tracer/command-log-checklist-template.md",
+      "dest_path": "packs/study_workflows/command-log-checklist-template.md",
+      "sha256": "43d42a6ee50abdec078667e71f170d2d13e656883f61631cefb10987d5a79d62",
+      "sanitized": false
+    },
+    {
+      "source_path": "question-banks/question-bank-template.md",
+      "dest_path": "packs/study_workflows/question-bank-template.md",
+      "sha256": "b4bbb95666c2379ab3cba548a5b1af5805f05ff94dbb903e3239836d9a2171ac",
+      "sanitized": false
+    },
+    {
+      "source_path": "question-banks/examples/sample-question-bank-entry.md",
+      "dest_path": "packs/study_workflows/sample-question-bank-entry.md",
+      "sha256": "d465a606dd0169dedb34541eb65aa7b67ce1a455d3498ade961abe006804a620",
+      "sanitized": false
+    },
+    {
+      "source_path": "question-banks/quizlet-import-template.csv",
+      "dest_path": "packs/study_workflows/quizlet-import-template.csv",
+      "sha256": "0f5d0cbf8215521a94b39b4828653da43b21d2c059ac9d1fe84584eb499b3d4b",
+      "sanitized": false
+    },
+    {
+      "source_path": "DAILY_KICKOFF_TEMPLATE.md",
+      "dest_path": "packs/study_workflows/daily-kickoff-template.md",
+      "sha256": "6f935a77db985f2485b71786ffa4e58af0d931b4d7ee7f7bb3159181cc1eb85a",
+      "sanitized": false
+    },
+    {
+      "source_path": "automation/examples/sample-daily-kickoff.md",
+      "dest_path": "packs/study_workflows/sample-daily-kickoff.md",
+      "sha256": "eb5d9d42ff9f89fcac0fc54746c904618cf3a132fb151caba35f79ced67f2057",
+      "sanitized": false
+    },
+    {
+      "source_path": "automation/weekly-review.md",
+      "dest_path": "packs/study_workflows/weekly-review-template.md",
+      "sha256": "25a55db5a764f86867a0e4eb9c59221c176f3a15fcb96dd87fd0612a2a125a7f",
+      "sanitized": true
+    },
+    {
+      "source_path": "docs/github-deep-skills-track.md",
+      "dest_path": "packs/study_workflows/github-deep-skills-track.md",
+      "sha256": "86981eec4fffe8477a453c6ade2e7bf2fdc7fd37a9c09b2783b620b28c818c9d",
+      "sanitized": false
+    }
+  ]
+}
