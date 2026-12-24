@@ -1,5 +1,10 @@
 # Personal LMS
 
+[![CI](https://github.com/FinnJack23/personal-lms-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/FinnJack23/personal-lms-demo/actions/workflows/ci.yml)
+
+![Personal LMS two-surface Learner HCI & AI Orchestrator Console preview](docs/assets/preview-desktop.png)
+
+
 **Local-first, neurodiversity-aware learning workspace and AI-orchestrated study engine.**
 
 Personal LMS separates the **learner experience** from the **AI orchestration internals**:
